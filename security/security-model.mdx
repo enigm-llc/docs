@@ -4,7 +4,7 @@ sidebarTitle: Security Model
 description: Public security model for Enigm products and services.
 ---
 
-Enigm uses a defense-in-depth security model across Enigm App, Enigm Command, Enigm Link, Enigm Server, Enigm OS, Trust Security Center, OTA Architecture, Enigm Proxy, VPN Service, Tor Gateway, Threat Intelligence Platform, and Enyra.
+Enigm uses a defense-in-depth security model across Enigm App, Enigm Command, Enigm Link, Enigm Server, Enigm OS, Trust Security Center, OTA Architecture, Enigm Proxy, VPN Service, public website onion access, Threat Intelligence Platform, and Enyra.
 
 Security exists to support privacy, data minimization, identity protection, metadata reduction, and content confidentiality. This document describes the public security posture at an architectural level for security auditors, enterprise customers, engineers, and technical partners.
 
@@ -17,7 +17,7 @@ Security exists to support privacy, data minimization, identity protection, meta
 - Route mandatory app-scoped product traffic through Enigm Proxy and optional network privacy decisions through VPN Service where enabled.
 - Govern Enigm Server purchase, creation, server ID join requests, membership, region selection, and server-scoped encrypted content lifecycle through Enigm Command.
 - Govern Enigm Link purchase, official USB validation, update eligibility, and protected-state lifecycle through Enigm Command.
-- Govern Tor Gateway access to supported public web surfaces through Enigm Command.
+- Keep public website onion access limited to the public Enigm website and separate from Enigm Command, documentation, status, product traffic, and administrative workflows.
 - Process security signals through the Threat Intelligence Platform and Enyra while preserving data minimization and content confidentiality.
 - Preserve audit evidence for security-relevant decisions without storing unnecessary protected content.
 
@@ -96,7 +96,7 @@ Enigm Server administrators can manage the lifecycle and availability of server-
 
 Enigm Proxy and VPN Service are treated as policy-governed network privacy and traffic-separation controls connected to Enigm App usage. Their use should be authorized, auditable where security-relevant, and separated from protected content logging.
 
-Tor Gateway is treated as a privacy-oriented access path for selected public web surfaces. It is governed through Enigm Command policy boundaries and must remain separate from Enigm Command administrative access, Enigm Server, internal APIs, operational tooling, and sensitive infrastructure management.
+Public website onion access is treated as a privacy-oriented access path for the public Enigm website only. It must remain separate from Enigm Command, Enigm Documentation, Enigm Status, Enigm App product traffic, Enigm Server, internal APIs, operational tooling, and sensitive infrastructure management.
 
 ### Threat intelligence
 
@@ -125,7 +125,7 @@ Auditable event categories include:
 - Enigm Command administrative changes
 - Enigm Link official device validation, update eligibility, and protected-state outcomes
 - Enigm Proxy and VPN Service policy outcomes
-- Tor Gateway access outcomes for selected web surfaces
+- Public website onion access outcomes
 - Enigm Server join request, membership, and server-scoped lifecycle outcomes
 - OTA release, rollout, Remote Attestation, and client-verification outcomes
 - Hardware-Backed Signing and artifact-verification events

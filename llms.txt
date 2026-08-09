@@ -38,7 +38,6 @@
 - [Command Device and Session Management](https://docs.enigm.io/command/device-session-management): Account, device, session, managed-device, and remote-wipe boundaries.
 - [Command Product Assistant](https://docs.enigm.io/command/product-assistant): Product guidance, configuration assistance, and support boundaries for Enyra in Enigm Command.
 - [Command Payment Privacy](https://docs.enigm.io/command/payments): Payment privacy, reduced identity linkage, and commercial boundaries.
-- [Command Tor Gateway](https://docs.enigm.io/command/tor-gateway): Onion access model for selected public web surfaces.
 
 #### Enigm Link
 
@@ -109,6 +108,7 @@
 ### Infrastructure
 
 - [Infrastructure Architecture](https://docs.enigm.io/infrastructure/architecture): Supporting infrastructure architecture.
+- [Public Website Onion Access](https://docs.enigm.io/infrastructure/onion-access): Onion access boundary for the public Enigm website.
 - [Secure SDLC](https://docs.enigm.io/infrastructure/secure-sdlc): Secure software development lifecycle and release security.
 - [Operations and Resilience](https://docs.enigm.io/infrastructure/operations-resilience): Monitoring, incident response, backup, recovery, and business continuity.
 

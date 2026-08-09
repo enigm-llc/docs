@@ -14,7 +14,7 @@ Enigm provides the primary account, communication, key-management, and multi-dev
 
 Enigm OS is an optional dedicated secure device layer. When deployed, it contributes Trust Security Center posture, device-level policy enforcement, Controlled Device Management, OTA Architecture, Remote Attestation, and update verification. It is not the center of the platform; it is an optional hardening layer for deployments that require dedicated device control.
 
-The primary products are Enigm, Enigm Command, Enigm Server, Enigm OS, Enigm Key, and Enigm eSIM. Enigm Link is documented as an Enigm Command-governed sub-product for official USB secure environments. Supporting components such as Enigm Proxy, VPN Service, Tor Gateway, Payment Privacy, Threat Intelligence Platform, and Enyra extend those product surfaces without changing the product taxonomy.
+The primary products are Enigm, Enigm Command, Enigm Server, Enigm OS, Enigm Key, and Enigm eSIM. Enigm Link is documented as an Enigm Command-governed sub-product for official USB secure environments. Supporting components such as Enigm Proxy, VPN Service, public website onion access, Payment Privacy, Threat Intelligence Platform, and Enyra extend those product surfaces without changing the product taxonomy.
 
 Enigm's core platform infrastructure is operated under Enigm's Swiss subsidiary and Swiss legal governance. This includes Enigm-held customer records, account lifecycle services, platform APIs, public web surfaces, and supporting internal platform services. Enigm Server dedicated customer environments are deployed in the user-selected public region category, currently United States, Europe, or Asia, and are distinct from the Enigm core platform.
 
@@ -33,7 +33,7 @@ The architecture is intentionally layered. Account Trust, Device Trust, administ
 - Protect OTA Architecture with release lifecycle controls, Remote Attestation as an OTA Eligibility signal, client verification, controlled rollout infrastructure, and Hardware-Backed Signing.
 - Support mandatory app-scoped traffic separation through Enigm Proxy and optional network privacy through VPN Service within Enigm App usage.
 - Support dedicated private messaging environments through Enigm Server.
-- Support selected web-surface access through Tor Gateway under Enigm Command.
+- Support onion access for the public Enigm website while keeping Enigm Command, documentation, status, product traffic, and administrative workflows outside that access model.
 - Support mobile connectivity, emergency alerting, and payment privacy through Enigm eSIM, Enigm Key, and Payment Privacy.
 - Process security signals through Threat Intelligence Platform and Enyra.
 - Govern administrative workflows through Enigm Command.
@@ -55,7 +55,7 @@ Trust Security Center is the device posture interface. It represents security st
 
 ### Enigm Command
 
-Enigm Command is the web control panel product for individual users, organizations, and enterprise administrators. It supports policy assignment, account lifecycle, full account deletion, platform data deletion, session review and closure, connected-device visibility, unauthorized device removal, device revocation, Enigm OS managed-device mode when enabled by the user, Enigm Link purchase and official USB lifecycle governance, Enigm Server purchase and creation, server ID join request management, Enigm eSIM purchase and lifecycle review, Enigm Key lifecycle visibility, Enyra Product Assistant, Tor Gateway access to selected web surfaces, rollout review, audit review, and security posture workflows. Enigm Command actions should be authenticated, authorized, scoped, and auditable.
+Enigm Command is the web control panel product for individual users, organizations, and enterprise administrators. It supports policy assignment, account lifecycle, full account deletion, platform data deletion, session review and closure, connected-device visibility, unauthorized device removal, device revocation, Enigm OS managed-device mode when enabled by the user, Enigm Link purchase and official USB lifecycle governance, Enigm Server purchase and creation, server ID join request management, Enigm eSIM purchase and lifecycle review, Enigm Key lifecycle visibility, Enyra Product Assistant, rollout review, audit review, and security posture workflows. Enigm Command actions should be authenticated, authorized, scoped, and auditable.
 
 ### Enigm Link
 
@@ -83,9 +83,9 @@ Hardware-Backed Signing protects release artifacts, policy bundles, configuratio
 
 Enigm Proxy and VPN Service are associated with Enigm App and platform traffic flows. Enigm Proxy is the mandatory app-scoped privacy layer for Enigm App product traffic. VPN Service provides optional network privacy and transport protection. Neither component is Enigm Server, and neither replaces end-to-end encryption, Device Trust, or secure messaging.
 
-### Tor Gateway
+### Public Website Onion Access
 
-Tor Gateway provides a privacy-oriented access path for selected public web surfaces. It is not Enigm Server, not an Enigm Command administrative surface, not a general-purpose infrastructure access path, and not intended for internal APIs, development systems, operational tooling, or sensitive infrastructure management.
+Public website onion access provides a privacy-oriented access path for the public Enigm website at `enigm.io`. It is not Enigm Server, not Enigm Command, not Enigm Documentation, not Enigm Status, not an Enigm App traffic path, not a general-purpose infrastructure access path, and not intended for internal APIs, development systems, operational tooling, or sensitive infrastructure management.
 
 ### Enigm Key
 
@@ -135,7 +135,7 @@ The intelligence boundary covers Threat Intelligence Platform ingestion, normali
 
 ### Administrative boundary
 
-The administrative boundary covers Enigm Command, Enigm Server management, Tor Gateway access to selected web surfaces, policy assignment, device lifecycle actions, release review, and audit review.
+The administrative boundary covers Enigm Command, Enigm Server management, policy assignment, device lifecycle actions, release review, and audit review.
 
 ### Release boundary
 
@@ -149,7 +149,7 @@ The release boundary covers OTA Architecture, Hardware-Backed Signing, Remote At
 4. A Privacy-Preserving Device Handle supports device lifecycle and audit correlation.
 5. Enigm Command applies authorized policy for user, organization, enterprise, and administrative workflows.
 6. Enigm Proxy applies app-scoped product-traffic routing, and VPN Service applies optional network privacy controls where enabled.
-7. Enigm Command manages Enigm Link lifecycle, Enigm Server lifecycle, server ID join requests, server membership, Tor Gateway access to selected web surfaces, and administrative policy.
+7. Enigm Command manages Enigm Link lifecycle, Enigm Server lifecycle, server ID join requests, server membership, and administrative policy.
 8. Enigm Server provides a dedicated private messaging environment for approved Enigm users.
 9. Enigm eSIM, Enigm Key, and Payment Privacy apply connectivity, emergency alerting, or commercial policy where enabled.
 10. Threat Intelligence Platform and Enyra process security signals for risk or blocking outcomes.
@@ -171,7 +171,7 @@ The platform is privacy-oriented by design. It should minimize collection, separ
 
 Network-policy metadata, intelligence signals, device-management records, and audit records should be classified, minimized, access-controlled, partially encrypted where the relevant domain supports it, and retained only for defined product, security, legal, or operational purposes.
 
-Metadata reduction is implemented through complementary controls such as Enigm Proxy traffic separation, optional VPN Service transport protection, Tor Gateway access for selected web surfaces, Privacy-Preserving Device Handles, traffic shaping where used, and retention limits. These controls reduce exposure and lower confidence in simple communication-pattern inference; they are not documented as complete traffic-analysis resistance.
+Metadata reduction is implemented through complementary controls such as Enigm Proxy traffic separation, optional VPN Service transport protection, public website onion access, Privacy-Preserving Device Handles, traffic shaping where used, and retention limits. These controls reduce exposure and lower confidence in simple communication-pattern inference; they are not documented as complete traffic-analysis resistance.
 
 ## Trust boundaries
 
@@ -183,7 +183,7 @@ The primary trust boundaries are:
 - Enigm to optional Enigm OS posture
 - Enigm to Enigm Proxy and VPN Service
 - Enigm Command to Enigm Server management
-- Enigm Command to Tor Gateway access for selected web surfaces
+- Public website onion access to the Enigm website
 - Enigm to Enigm Intelligence outcomes
 - Enigm Command to administrative policy
 - OTA Architecture to device verification
