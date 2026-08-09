@@ -102,8 +102,7 @@
               "command/product-lifecycle",
               "command/device-session-management",
               "command/product-assistant",
-              "command/payments",
-              "command/tor-gateway"
+              "command/payments"
             ]
           },
           {
@@ -195,6 +194,7 @@
             "group": "Infrastructure",
             "pages": [
               "infrastructure/architecture",
+              "infrastructure/onion-access",
               "infrastructure/secure-sdlc",
               "infrastructure/operations-resilience"
             ]
